@@ -141,10 +141,23 @@ Create the `vault` Kubernetes cluster:
 ```
 gcloud container clusters create vault \
   --enable-autorepair \
-  --cluster-version 1.11.2-gke.9 \
+  --enable-autoupgrade \
+  --release-channel regular \
+  --cluster-version 1.36 \
   --machine-type n1-standard-2 \
   --service-account vault-server@${PROJECT_ID}.iam.gserviceaccount.com \
   --num-nodes 3 \
+  --zone ${COMPUTE_ZONE} \
+  --project ${PROJECT_ID}
+```
+
+> The `regular` release channel keeps the control plane and nodes on a supported Kubernetes version through automatic upgrades. Do not pin the cluster to a fixed old version: Kubernetes releases before 1.13.12, 1.14.8, 1.15.5 and 1.16.2 expand deeply nested or aliased YAML request bodies without limit, which lets an unauthenticated client exhaust the API server. If `1.36` is no longer offered, pick a current version from the [GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule).
+
+An existing `vault` cluster created from an older version of this guide should be enrolled in the same release channel so GKE upgrades it:
+
+```
+gcloud container clusters update vault \
+  --release-channel regular \
   --zone ${COMPUTE_ZONE} \
   --project ${PROJECT_ID}
 ```
