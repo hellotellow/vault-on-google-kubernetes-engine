@@ -92,7 +92,7 @@ spec:
                   name: vault
                   key: kms_key_id
         - name: vault
-          image: "vault:0.11.4"
+          image: "hashicorp/vault:2.2.2"
           env:
             - name: POD_IP
               valueFrom:
@@ -128,6 +128,9 @@ spec:
               cpu: "100m"
               memory: "256Mi"
           securityContext:
+            # The image entrypoint needs root to grant IPC_LOCK to the vault
+            # binary for mlock; it then drops to the vault user via su-exec.
+            runAsUser: 0
             capabilities:
               add:
                 - IPC_LOCK
