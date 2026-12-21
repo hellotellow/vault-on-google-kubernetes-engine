@@ -343,7 +343,7 @@ Initialized            true
 Sealed                 false
 Total Shares           5
 Threshold              3
-Version                0.11.4
+Version                2.2.2
 Cluster Name           vault-cluster-46821b83
 Cluster ID             dcd56552-27d0-fa18-4ccc-25b252464971
 HA Enabled             true
@@ -378,7 +378,7 @@ vault secrets enable -version=2 kv
 ```
 
 ```
-vault kv enable-versioning secret/
+vault secrets enable -path=secret -version=2 kv
 ```
 
 ```
